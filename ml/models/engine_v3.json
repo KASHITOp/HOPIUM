@@ -22,183 +22,183 @@
   "note": "weekly retrain check"
  },
  "threshold": 0.16,
- "threshold_source": "inner validation (last 90 days)",
+ "threshold_source": "fallback: median of 15 walk-forward fold thresholds (protocol found none profitable)",
  "cells": null,
- "version": "v3-12h-logreg-20261122",
- "trained_through": "2026-11-21 20:00:00+00:00",
+ "version": "v3-12h-logreg-20261129",
+ "trained_through": "2026-11-28 21:00:00+00:00",
  "label_code": "C",
  "label": "Does not beat trading fees in testing.",
- "built_at": "2026-11-22T09:47:22.602138+00:00",
+ "built_at": "2026-11-29T10:22:26.596337+00:00",
  "walk_forward": {
   "key": "a2dedaa2",
   "dev_period": "2024-09..2026-04",
-  "big_move_direction_acc": 0.5402298850574713,
+  "big_move_direction_acc": 0.5391999340831376,
   "big_move_n": 24273,
-  "folds_trading": 16,
-  "secs": 89,
-  "trades": 799,
-  "net_0.20%": 0.6038154656193289,
-  "mean_net_trade": 0.0019274381068120749,
-  "mean_gross_trade": 0.0039274381068120775,
-  "win_rate": 0.5043804755944932,
-  "avg_win": 0.02376401442490078,
-  "avg_loss": -0.020295138297707488,
-  "sharpe": 0.9885565318688789,
+  "folds_trading": 15,
+  "secs": 101,
+  "trades": 973,
+  "net_0.20%": 0.041736900280639366,
+  "mean_net_trade": 0.0005171960204407905,
+  "mean_gross_trade": 0.002517196020440792,
+  "win_rate": 0.4789311408016444,
+  "avg_win": 0.022998976278750426,
+  "avg_loss": -0.020146531001989765,
+  "sharpe": 0.2437450128565062,
   "sharpe_ci95": [
-   -0.16227282756956393,
-   2.1988750903894396
+   -1.050836487832184,
+   1.6424777194123288
   ],
-  "max_dd": 0.2584446034974893,
-  "long_share": 0.7196495619524406,
+  "max_dd": 0.3452473477002558,
+  "long_share": 0.7050359712230215,
   "per_coin": {
    "BTC": {
-    "n": 174,
-    "net_sum": -0.047493077120390303
+    "n": 242,
+    "net_sum": -0.22903735643509116
    },
    "ETH": {
-    "n": 278,
-    "net_sum": 0.45361564594328474
+    "n": 331,
+    "net_sum": 0.34526011604605955
    },
    "SOL": {
-    "n": 347,
-    "net_sum": 1.1339004785199536
+    "n": 400,
+    "net_sum": 0.3870089682779207
    }
   },
   "per_year": {
    "2024": {
-    "n": 85,
-    "net_sum": 0.47062834686805366
+    "n": 74,
+    "net_sum": 0.2852602904957937
    },
    "2025": {
-    "n": 710,
-    "net_sum": 1.121794313525517
+    "n": 894,
+    "net_sum": 0.2639588407239376
    },
    "2026": {
-    "n": 4,
-    "net_sum": -0.05239961305072316
+    "n": 5,
+    "net_sum": -0.04598740333084228
    }
   },
-  "best_month_share_of_profit": 0.45963500202845237,
-  "months_positive": "10/16",
-  "net_0.15%": 0.8585899397912844,
-  "net_0.10%": 1.1558995851763307
+  "best_month_share_of_profit": 1.3180949025198352,
+  "months_positive": "10/15",
+  "net_0.15%": 0.23246315394672235,
+  "net_0.10%": 0.45931344662650964
  },
  "walk_forward_folds": [
   {
    "month": "2024-09",
-   "t": 0.4,
+   "t": 0.35,
    "cells": null,
-   "trades": 1,
-   "net_sum": 0.02077128030361708
+   "trades": 4,
+   "net_sum": 0.0187212696388106
   },
   {
    "month": "2024-10",
-   "t": 0.3,
+   "t": 0.5,
    "cells": null,
-   "trades": 5,
-   "net_sum": 0.0733509545547093
+   "trades": 0,
+   "net_sum": 0.0
   },
   {
    "month": "2024-11",
-   "t": 0.3,
+   "t": 0.4,
    "cells": null,
-   "trades": 16,
-   "net_sum": 0.0996426569679767
+   "trades": 4,
+   "net_sum": -0.021622216856963854
   },
   {
    "month": "2024-12",
    "t": 0.16,
    "cells": null,
-   "trades": 63,
-   "net_sum": 0.2768634550417506
+   "trades": 66,
+   "net_sum": 0.28816123771394697
   },
   {
    "month": "2025-01",
    "t": 0.16,
    "cells": null,
    "trades": 65,
-   "net_sum": 0.5704748570162382
+   "net_sum": 0.04142920901472158
   },
   {
    "month": "2025-02",
-   "t": 0.13,
+   "t": 0.1,
    "cells": null,
-   "trades": 95,
-   "net_sum": 0.04855818308676163
+   "trades": 107,
+   "net_sum": 0.0625878950515325
   },
   {
    "month": "2025-03",
-   "t": 0.16,
+   "t": 0.2,
    "cells": null,
-   "trades": 68,
-   "net_sum": -0.1456483154509176
+   "trades": 49,
+   "net_sum": -0.10361306184883312
   },
   {
    "month": "2025-04",
-   "t": 0.2,
+   "t": 0.08,
    "cells": null,
-   "trades": 37,
-   "net_sum": 0.7078484964892934
+   "trades": 120,
+   "net_sum": 0.663307175316593
   },
   {
    "month": "2025-05",
    "t": 0.2,
    "cells": null,
-   "trades": 22,
-   "net_sum": 0.06944276106622227
+   "trades": 19,
+   "net_sum": 0.13478979750323528
   },
   {
    "month": "2025-06",
    "t": 0.0,
    "cells": null,
    "trades": 180,
-   "net_sum": -0.02328779624542178
+   "net_sum": 0.032990870885769026
   },
   {
    "month": "2025-07",
    "t": 0.16,
    "cells": null,
-   "trades": 30,
-   "net_sum": 0.2042373201474108
+   "trades": 35,
+   "net_sum": 0.18497470361205207
   },
   {
    "month": "2025-08",
-   "t": 0.13,
+   "t": 0.16,
    "cells": null,
-   "trades": 68,
-   "net_sum": -0.06875459736994749
+   "trades": 56,
+   "net_sum": 0.15566893373286628
   },
   {
    "month": "2025-09",
    "t": 0.16,
    "cells": null,
-   "trades": 32,
-   "net_sum": 0.04644587214801879
+   "trades": 34,
+   "net_sum": 0.09534093812231806
   },
   {
    "month": "2025-10",
    "t": 0.16,
    "cells": null,
-   "trades": 48,
-   "net_sum": -0.1885620159094067
+   "trades": 51,
+   "net_sum": -0.13059420119851417
   },
   {
    "month": "2025-11",
-   "t": 0.16,
+   "t": 0.02,
    "cells": null,
-   "trades": 65,
-   "net_sum": -0.09896045145273413
+   "trades": 178,
+   "net_sum": -0.8729234194678028
   },
   {
    "month": "2025-12",
-   "t": null,
+   "t": 0.4,
    "cells": null,
    "trades": 0,
    "net_sum": 0.0
   },
   {
    "month": "2026-01",
-   "t": 0.4,
+   "t": null,
    "cells": null,
    "trades": 0,
    "net_sum": 0.0
@@ -221,8 +221,8 @@
    "month": "2026-04",
    "t": 0.2,
    "cells": null,
-   "trades": 4,
-   "net_sum": -0.05239961305072316
+   "trades": 5,
+   "net_sum": -0.04598740333084228
   }
  ],
  "holdout": {

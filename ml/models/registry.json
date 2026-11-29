@@ -56,6 +56,20 @@
    "change_kind": "retrain_same_procedure",
    "change_reason": "Scheduled weekly retrain (research/weekly.py)",
    "research_artifacts": "ml/RESULTS.md, ml/EXPERIMENTS.md, ml/models/engine_v3.json"
+  },
+  {
+   "model_version": "v3-12h-logreg-20261129",
+   "artifact_sha256": "51bfde6222d33f351e8d1b24300486194747fbdced4568a570dac681f158d678",
+   "artifact_path": "ml/models/engine_v3.pkl",
+   "code_commit": "64030ae76c034dd8b3335a2f1452f173b4959e86",
+   "feature_schema": "features_v3 groups=base+flow+mtf+volreg+cross+cal+fund",
+   "training_period": "all available history through 2026-11-28 21:00:00+00:00",
+   "training_cutoff": "2026-11-28T21:00:00+00:00",
+   "decision_rule": "dec-v3: score=p_big_up-p_big_down; UP if score>threshold, DOWN if score<-threshold, else NO_CALL; threshold 0.16 (fallback: median of 15 walk-forward fold thresholds (protocol found none profitable)), k=0.01",
+   "grading_rule": "grade-v1: direction of move from reference close to close at target_time; |move|<0.1% is FLAT",
+   "change_kind": "retrain_same_procedure",
+   "change_reason": "Scheduled weekly retrain (research/weekly.py)",
+   "research_artifacts": "ml/RESULTS.md, ml/EXPERIMENTS.md, ml/models/engine_v3.json"
   }
  ]
 }

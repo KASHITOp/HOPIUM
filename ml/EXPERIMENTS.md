@@ -55,3 +55,4 @@ rows whose move exceeded k (leakage gate: > 65% fails).
 | a2dedaa2 | 12h | 1.0% | logreg | base+flow+mtf+volr+cros+cal+fund | long_short | - | - | 1140 | +0.1% | +57.8% | +93.6% | +137.5% | 0.91 | 54.1% | weekly retrain check |
 | a2dedaa2 | 12h | 1.0% | logreg | base+flow+mtf+volr+cros+cal+fund | long_short | - | - | 970 | +0.1% | +64.0% | +96.0% | +134.4% | 0.99 | 54.1% | weekly retrain check |
 | a2dedaa2 | 12h | 1.0% | logreg | base+flow+mtf+volr+cros+cal+fund | long_short | - | - | 799 | +0.2% | +60.4% | +85.9% | +115.6% | 0.99 | 54.0% | weekly retrain check |
+| a2dedaa2 | 12h | 1.0% | logreg | base+flow+mtf+volr+cros+cal+fund | long_short | - | - | 973 | +0.1% | +4.2% | +23.2% | +45.9% | 0.24 | 53.9% | weekly retrain check |
