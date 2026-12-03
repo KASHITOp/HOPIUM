@@ -1,0 +1,1 @@
+hopium-chain-v1 seq=2025 chain_hash=6a8be0fba4d1f4ea05e660dbce56ac6443aaa2e864eba5a28673d87ba7e16ed8
