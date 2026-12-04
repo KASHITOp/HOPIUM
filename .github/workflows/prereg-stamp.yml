@@ -1,0 +1,26 @@
+name: prereg-stamp
+# One-off: OpenTimestamps-stamp ml/ops/witness/prereg-v1.txt (commit hash + sha256 of PREREGISTRATION.md).
+# The hourly witness job runs `ots upgrade` on every ml/ops/witness/*.ots, so this proof gains its Bitcoin attestation there.
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  stamp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Stamp (only if no proof exists yet)
+        run: |
+          pip install -q opentimestamps-client
+          f=ml/ops/witness/prereg-v1.txt
+          test -f "$f.ots" && { echo "proof already exists"; exit 0; }
+          ots stamp "$f" && ots info "$f.ots" | head -20
+      - name: Commit proof
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ml/ops/witness/prereg-v1.txt.ots
+          git diff --cached --quiet && exit 0
+          git commit -m "ops: OpenTimestamps proof for PREREGISTRATION.md"
+          for i in 1 2 3 4; do git pull --rebase -q && git push && exit 0; sleep $((i*5)); done; exit 1
