@@ -38,6 +38,10 @@ def main() -> int:
     if shutil.which("ots"):
         for p in DIR.glob("*.ots"):          # best effort: swap calendar promises for Bitcoin attestations
             subprocess.run(["ots", "upgrade", str(p)], capture_output=True, timeout=60)
+        for t in DIR.glob("prereg-*.txt"):   # pre-registration documents: stamp once, upgraded above on later runs
+            if not t.with_name(t.name + ".ots").exists():
+                r = subprocess.run(["ots", "stamp", str(t)], capture_output=True, text=True, timeout=120)
+                print(("stamped" if r.returncode == 0 else "FAILED to stamp"), t.name)
     last = db.select("witness_receipts", {"select": "chain_seq", "status": "eq.submitted",
                                           "order": "chain_seq.desc", "limit": "1"})
     if last and last[0]["chain_seq"] >= seq:

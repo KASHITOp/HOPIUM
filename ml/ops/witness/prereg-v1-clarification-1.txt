@@ -1,0 +1,1 @@
+hopium-preregistration-v1-clarification-1 commit=32447f510a6fe9207d5524fde735ffcd9a3b2930 file=PREREGISTRATION.md sha256=c593421fa67391e801bf853531dd419e6540cc18ec69bbcfe23fb08ca4f88856

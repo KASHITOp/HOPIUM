@@ -59,6 +59,17 @@ describe("pre-registered test", () => {
     expect(by.dd!.status).toBe("pass");
   });
 
+  it("excludes episodes already open at the window start and says how many", () => {
+    const rows = [row("BTC", PREREG.start - 2 * H, "UP", 0.01), row("BTC", PREREG.start + 1 * H, "UP", 0.01), row("BTC", PREREG.start + 5 * H, "UP", 0.01),
+      row("ETH", PREREG.start + 2 * H, "UP", 0.01)];
+    const e = evaluate(rows, [], PREREG.start + 30 * H);
+    const ep = e.criteria.find((c) => c.key === "episodes")!;
+    expect(ep.value).toBe("1"); // only the ETH episode started inside the window
+    expect(e.excludedEpisodes).toBe(1);
+    expect(ep.note).toContain("1 excluded");
+    expect(ep.note).toContain("2 window forecasts");
+  });
+
   it("flags the early stop when the upper bound is below zero", () => {
     const moves = Array.from({ length: 40 }, () => -0.02);
     const rows = world(PREREG.start, 41 * 24, moves);

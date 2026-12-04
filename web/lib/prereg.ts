@@ -66,14 +66,20 @@ export function evaluate(all: Prediction[], runs: RunLog[], now = Date.now()) {
   const boot = graded.length >= BOOT.minCalls ? blockBootstrap(it, meanNetStat) : null;
   const meanNet = meanNetStat(it);
   const up = baselines(all, win, COST).find((b) => b.name === "always UP")!;
-  const eps = clusterEpisodes(all).episodes.filter((e) => inWindow(e.first) && e.first.outcome !== null && e.first.outcome !== "SAT_OUT");
+  const allEps = clusterEpisodes(all).episodes;
+  const eps = allEps.filter((e) => inWindow(e.first) && e.first.outcome !== null && e.first.outcome !== "SAT_OUT");
+  // Clarification 2026-12-04: episodes already open at the window start (first forecast before it) never count.
+  const winIds = new Set(win.map((r) => r.id));
+  const carried = allEps.filter((e) => Date.parse(e.first.candle_close_time) < PREREG.start && e.members.some((m) => winIds.has(m)));
+  const carriedForecasts = carried.reduce((n, e) => n + e.members.filter((m) => winIds.has(m)).length, 0);
   const sh = dailySharpes(win, now);
   const cov = summary(ledger(all, runs, now).filter((s) => inWindow({ candle_close_time: s.close } as Prediction)));
   const enoughDays = sh.days >= 14;
 
   const criteria: Criterion[] = [
     { key: "episodes", label: "independent episodes", target: `≥ ${PREREG.minEpisodes}`, value: `${eps.length}`,
-      status: eps.length >= PREREG.minEpisodes ? "pass" : "short" },
+      status: eps.length >= PREREG.minEpisodes ? "pass" : "short",
+      note: carried.length ? `${carried.length} excluded: already open at the window start (${carriedForecasts} window forecasts joined them; those still count per forecast)` : undefined },
     { key: "net", label: "mean net per forecast, 95% lower bound", target: "> 0", status: !boot ? "short" : boot.lo > 0 && meanNet > 0 ? "pass" : "fail",
       value: boot ? `${fmtPct(meanNet, 3)}, lower ${fmtPct(boot.lo, 3)}` : graded.length ? `${fmtPct(meanNet, 3)} (n = ${graded.length})` : "no graded forecasts",
       note: boot ? undefined : `bootstrap after ${BOOT.minCalls} graded forecasts` },
@@ -94,7 +100,7 @@ export function evaluate(all: Prediction[], runs: RunLog[], now = Date.now()) {
     triggered: esBoot ? esBoot.hi < 0 : false, n: esItems.length };
 
   const day = Math.max(0, Math.min(PREREG.end, now) - PREREG.start) / D;
-  return { criteria, earlyStop, graded: graded.length, day, days: (PREREG.end - PREREG.start) / D, done: now >= PREREG.end + 12 * 3600e3 };
+  return { criteria, excludedEpisodes: carried.length, earlyStop, graded: graded.length, day, days: (PREREG.end - PREREG.start) / D, done: now >= PREREG.end + 12 * 3600e3 };
 }
 
 /** Homepage verdict, all-time stored grades with the published 0.2% round-trip fee (same as /receipts baselines). */
