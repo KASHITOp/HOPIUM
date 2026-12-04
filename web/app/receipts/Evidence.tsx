@@ -33,22 +33,22 @@ export function Evidence({ all, rows }: { all: Prediction[]; rows: Prediction[] 
     <section className="border-b border-rule py-8" aria-labelledby="robust">
       <h2 id="robust" className="display text-[30px] text-ink">How much evidence is this, really?</h2>
       <p className="mt-2 max-w-3xl text-[13px] leading-6">
-        Every hour makes a fresh 12h call, so consecutive calls share most of their window, and BTC, ETH and SOL usually move
-        together. The call count is not a count of independent tests. These robustness checks sit next to the original
-        per-call number; none of them changes a stored grade.
+        Every hour makes a fresh 12h forecast, so consecutive forecasts share most of their window, and BTC, ETH and SOL usually move
+        together. The forecast count is not a count of independent tests. These robustness checks sit next to the original
+        per-forecast number; none of them changes a stored grade.
       </p>
       <div className="mt-4 overflow-x-auto">
         <table className="w-full min-w-[560px] border-collapse text-[12px]">
           <caption className="sr-only">Hit rate under different counting rules</caption>
           <thead><tr className="border-y-2 border-ink text-left">{["counting rule", "hit rate", "95% interval", "sample"].map((h) => <th key={h} scope="col" className="label py-2 pr-4 font-normal">{h}</th>)}</tr></thead>
           <tbody>
-            {line("every call (original, Wilson)", perCall, "calls")}
+            {line("every forecast (original, Wilson)", perCall, "forecasts")}
             {line("by episode (Wilson)", ep, "episodes")}
-            {line("00:00 and 12:00 UTC only (Wilson)", no, "calls")}
+            {line("00:00 and 12:00 UTC only (Wilson)", no, "forecasts")}
             <tr className="border-b border-rule">
-              <th scope="row" className="py-1.5 pr-4 text-left font-normal">every call, block bootstrap</th>
-              {boot.insufficient ? <td colSpan={3} className="text-faded">insufficient data: {boot.graded} graded calls, needs {BOOT.minCalls}</td> : <>
-                <td className="pr-4 text-ink">{pctFloor(boot.hit.point)}</td><td className="pr-4">{pctFloor(boot.hit.lo)} to {pctCeil(boot.hit.hi)}</td><td className="pr-4">{boot.graded} calls, {boot.hit.draws} draws</td></>}
+              <th scope="row" className="py-1.5 pr-4 text-left font-normal">every forecast, block bootstrap</th>
+              {boot.insufficient ? <td colSpan={3} className="text-faded">insufficient data: {boot.graded} graded forecasts, needs {BOOT.minCalls}</td> : <>
+                <td className="pr-4 text-ink">{pctFloor(boot.hit.point)}</td><td className="pr-4">{pctFloor(boot.hit.lo)} to {pctCeil(boot.hit.hi)}</td><td className="pr-4">{boot.graded} forecasts, {boot.hit.draws} draws</td></>}
             </tr>
           </tbody>
         </table>
@@ -57,18 +57,18 @@ export function Evidence({ all, rows }: { all: Prediction[]; rows: Prediction[] 
       <Rule>Schedule: {NONOVERLAP_RULE}</Rule>
       <Rule>Bootstrap: {BOOT_RULE} The bootstrap only knows about time; the Wilson rows assume independence and are too narrow.</Rule>
 
-      <h3 className="display mt-8 text-[22px] text-ink">Simulated return per call, after fees</h3>
+      <h3 className="display mt-8 text-[22px] text-ink">Simulated return per forecast, after fees</h3>
       {boot.insufficient ? (
-        <p className="mt-2 text-[13px] text-faded">Insufficient data: {boot.graded} graded calls, needs {BOOT.minCalls} before an interval means anything.</p>
+        <p className="mt-2 text-[13px] text-faded">Insufficient data: {boot.graded} graded forecasts, needs {BOOT.minCalls} before an interval means anything.</p>
       ) : (
-        <p className="mt-2 text-[13px]">Mean {pp(boot.net.point)} per call, 95% block-bootstrap interval {pp(boot.net.lo)} to {pp(boot.net.hi)} (reference-close entry and exit, 0.2% round trip, same bootstrap as above). If the interval crosses zero, the record cannot tell this apart from losing money.</p>
+        <p className="mt-2 text-[13px]">Mean {pp(boot.net.point)} per forecast, 95% block-bootstrap interval {pp(boot.net.lo)} to {pp(boot.net.hi)} (reference-close entry and exit, 0.2% round trip, same bootstrap as above). If the interval crosses zero, the record cannot tell this apart from losing money.</p>
       )}
 
       <h3 className="display mt-8 text-[22px] text-ink">Against dumb baselines</h3>
       <div className="mt-3 overflow-x-auto">
         <table className="w-full min-w-[560px] border-collapse text-[12px]">
           <caption className="sr-only">Model against baselines on the same rows</caption>
-          <thead><tr className="border-y-2 border-ink text-left">{["strategy", "hit rate", "95% Wilson", "flat", "mean net / call"].map((h) => <th key={h} scope="col" className="label py-2 pr-4 font-normal">{h}</th>)}</tr></thead>
+          <thead><tr className="border-y-2 border-ink text-left">{["strategy", "hit rate", "95% Wilson", "flat", "mean net / forecast"].map((h) => <th key={h} scope="col" className="label py-2 pr-4 font-normal">{h}</th>)}</tr></thead>
           <tbody>
             {base.map((b) => (
               <tr key={b.name} className="border-b border-rule">

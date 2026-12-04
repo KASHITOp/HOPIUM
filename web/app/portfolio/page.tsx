@@ -12,7 +12,7 @@ import { holdBtc, simulate } from "@/lib/portfolio";
 import { DISCLAIMER } from "@/lib/summary";
 
 export const dynamic = "force-dynamic"; // live data: never serve a build-time snapshot
-export const metadata: Metadata = { title: "Paper portfolio", description: "What $1,000 following every HOPIUM call since launch would be worth, after fees. Simulated." };
+export const metadata: Metadata = { title: "Paper portfolio", description: "What $1,000 following every HOPIUM forecast since launch would be worth, after fees. Simulated." };
 
 function Stat({ k, v }: { k: string; v: string }) {
   return (
@@ -37,7 +37,7 @@ function Book({ title, note, s }: { title: string; note: string; s: ReturnType<t
         <Stat k="win rate" v={s.trades.length ? `${(s.winRate * 100).toFixed(1)}% (n = ${s.trades.length})` : "n/a"} />
         <Stat k="max drawdown (at exits)" v={`${(s.maxDD * 100).toFixed(1)}%`} />
       </dl>
-      <p className="mt-2 text-[12px] text-faded">Sum of individual trade returns: {signedPct(s.sumOfTradeReturns)} (not the same thing). Signals skipped because that coin already had an open trade: {s.skipped.length}.</p>
+      <p className="mt-2 text-[12px] text-faded">Sum of individual trade returns: {signedPct(s.sumOfTradeReturns)} (not the same thing). Forecasts skipped because that coin already had an open trade: {s.skipped.length}.</p>
       <div className="mt-6">
         {s.trades.length ? (
           <LineChart points={s.curve} yMin={lo} yMax={hi} refY={1000} refLabel="$1,000 start" yFmt={(v) => `$${Math.round(v)}`} label={`${title} equity curve`} />
@@ -71,10 +71,10 @@ export default async function Portfolio() {
       <EnvLabel mode={MODE} className="mt-1 block" />
       <p className="mt-1 text-[12px] text-faded">Period (reference closes): {span ? <><LocalTime iso={span.start} /> to <LocalTime iso={span.end} /></> : "no receipts yet"}.</p>
       <p className="mt-4 max-w-2xl text-[14px] leading-6">
-        $1,000 split equally across BTC, ETH and SOL on the first live call, following every UP and DOWN call since then. Each
-        trade is entered at the 1h close when the call is made and exited at the close {horizon} later, with 0.1% fees on the way in
+        $1,000 split equally across BTC, ETH and SOL on the first live forecast, following every UP and DOWN forecast since then. Each
+        trade is entered at the 1h close when the forecast is made and exited at the close {horizon} later, with 0.1% fees on the way in
         and on the way out, no leverage and one open trade per coin. Shorts assume a derivatives account; spot traders can only act
-        on UP calls, so that version is shown too.
+        on UP forecasts, so that version is shown too.
       </p>
       {error && (
         <p role="alert" className="mt-4 border border-red px-3 py-2 text-[13px] text-red">
@@ -84,11 +84,11 @@ export default async function Portfolio() {
       <section className="mt-6 border border-rule px-3 py-2 text-[12px] leading-5">
         <div className="label">accounting</div>
         <p>Three fixed sleeves of $333.33, never rebalanced; each trade uses its whole sleeve and compounds; one open trade per coin,
-        later signals on that coin are skipped; shorts return minus the move with no borrow or funding cost; values are realized at
+        later forecasts on that coin are skipped; shorts return minus the move with no borrow or funding cost; values are realized at
         exit with no mark-to-market. Hold-BTC uses the same reference closes from the first to the latest receipt.</p>
       </section>
-      <Book title="Every call, long and short" note="Forecast-grading prices: entry at the reference close the forecast was computed from. That close was already in the past when the receipt was stored, so these are not fills anyone could have got." s={ls} />
-      <Book title="Execution simulation, long and short" note={`Rule ${EXEC_RULE}: ${EXEC_RULE_TEXT}. Fees as above; slippage not added. ${unavailable} call(s) unavailable because the needed candles are outside the 90-day cache; they are left out, not filled at an earlier price.`} s={exec} />
+      <Book title="Every forecast, long and short" note="Forecast-grading prices: entry at the reference close the forecast was computed from. That close was already in the past when the receipt was stored, so these are not fills anyone could have got." s={ls} />
+      <Book title="Execution simulation, long and short" note={`Rule ${EXEC_RULE}: ${EXEC_RULE_TEXT}. Fees as above; slippage not added. ${unavailable} forecast(s) unavailable because the needed candles are outside the 90-day cache; they are left out, not filled at an earlier price.`} s={exec} />
       <section className="border-b border-rule py-8">
         <h2 className="display text-[28px] text-ink">Cost sensitivity (reference-close book)</h2>
         <p className="mt-1 text-[12px] text-faded">Scenarios only. The published figure above uses 0.2% round trip and does not change.</p>
@@ -100,7 +100,7 @@ export default async function Portfolio() {
           </tbody>
         </table>
       </section>
-      <Book title="UP calls only" note="What a spot-only trader could actually have done." s={up} />
+      <Book title="UP forecasts only" note="What a spot-only trader could actually have done." s={up} />
       <section className="py-8">
         <h2 className="display text-[34px] text-ink">Or just hold BTC</h2>
         {btc ? (

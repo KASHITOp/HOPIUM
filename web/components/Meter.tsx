@@ -25,7 +25,7 @@ export function Meter({ lean, direction, historic, threshold = 0.16 }: { lean: n
         <circle cx="23" cy={H - bulb / 2 + 2} r={bulb / 2 + 2} fill="#D6CEBD" stroke="#D6CEBD" strokeWidth="1.5" />
         {/* fill */}
         <rect x="18" y={y(lean)} width="10" height={top + span - y(lean)} fill={`url(#${id})`} />
-        {/* call threshold */}
+        {/* forecast threshold */}
         <line x1="10" x2="36" y1={y(callLine)} y2={y(callLine)} stroke="#D4614C" strokeWidth="1" strokeDasharray="3 2" />
         {ticks.map((t) => (
           <g key={t}>
@@ -33,13 +33,13 @@ export function Meter({ lean, direction, historic, threshold = 0.16 }: { lean: n
             <text x="41" y={y(t) + 3.5} fontSize="9" fill="#8F897C" fontFamily="var(--font-mono), monospace">{Math.round(t * 100)}</text>
           </g>
         ))}
-        <text x="58" y={y(callLine) + 3.5} fontSize="8" fill="#D4614C" fontFamily="var(--font-mono), monospace">call</text>
+        <text x="58" y={y(callLine) + 3.5} fontSize="8" fill="#D4614C" fontFamily="var(--font-mono), monospace">threshold</text>
       </svg>
       <figcaption className="max-w-[220px] pt-1">
         <div className="label">Hopium Meter</div>
         <div className="display mt-1 text-[40px] text-ink">{(lean * 100).toFixed(1)}%</div>
         <div className="text-[11px] text-faded">lean {direction}. not a probability.</div>
-        <p className="mt-2 text-[13px] leading-5 text-ink">{lean > callLine ? meterCopy(lean, historic) : `Below the ${(callLine * 100).toFixed(0)}% call line, so NO CALL whatever the lean says.`}</p>
+        <p className="mt-2 text-[13px] leading-5 text-ink">{lean > callLine ? meterCopy(lean, historic) : `Below the ${(callLine * 100).toFixed(0)}% threshold line, so NO CALL whatever the lean says.`}</p>
       </figcaption>
     </figure>
   );
@@ -51,13 +51,13 @@ export function MeterFormula({ threshold }: { threshold: number }) {
     <div className="max-w-3xl text-[12px] leading-5 text-faded">
       <p>
         <span className="text-ink">How the Meter is computed.</span> {METER.formula}. It only measures how far apart the two
-        probabilities are, folded so it always reads 50% or more. It is not the chance the call is right: a 60% lean does not
-        mean 60% of those calls hit. How often they actually hit is on the receipts page.
+        probabilities are, folded so it always reads 50% or more. It is not the chance the forecast is right: a 60% lean does not
+        mean 60% of those forecasts hit. How often they actually hit is on the receipts page.
       </p>
       <p className="mt-1">
-        The call rule uses the same difference: {METER.callRule(threshold)}. A threshold of {threshold} on the difference is a lean
-        of {(METER.callLean(threshold) * 100).toFixed(0)}% (the dashed call line). Below it the Meter still tips up or down, because
-        one probability is always a little larger, but the call stays NO CALL. Exactly at the line is also NO CALL (the rule is strict).
+        The decision rule uses the same difference: {METER.callRule(threshold)}. A threshold of {threshold} on the difference is a lean
+        of {(METER.callLean(threshold) * 100).toFixed(0)}% (the dashed threshold line). Below it the Meter still tips up or down, because
+        one probability is always a little larger, but the result stays NO CALL. Exactly at the line is also NO CALL (the rule is strict).
       </p>
     </div>
   );

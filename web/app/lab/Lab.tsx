@@ -120,7 +120,7 @@ export default function Lab() {
             </div>
             <p className="mt-4 text-[12px] leading-5 text-faded">
               In-sample on the last 90 days. Wiggle sliders long enough and a beautiful curve appears; that is overfitting with your
-              eyes, and it is exactly what our own model had to be protected from. Signals use only candles up to the moment of the
+              eyes, and it is exactly what our own model had to be protected from. Rules use only candles up to the moment of the
               trade, entries and exits use 1h closes, fees are charged both ways. {DISCLAIMER}
             </p>
           </>

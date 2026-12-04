@@ -5,7 +5,7 @@ export function LineChart({ points, yMin = 0, yMax = 1, refY, refLabel, yFmt = (
   points: { t: number; v: number }[]; yMin?: number; yMax?: number; refY?: number; refLabel?: string; yFmt?: (v: number) => string; height?: number; label: string;
 }) {
   const W = 640, H = height, L = 48, R = 12, T = 12, B = 28;
-  if (points.length < 2) return <p className="text-[13px] text-faded">Not enough graded calls to draw this yet (n = {points.length}).</p>;
+  if (points.length < 2) return <p className="text-[13px] text-faded">Not enough graded forecasts to draw this yet (n = {points.length}).</p>;
   const t0 = points[0]!.t, t1 = points[points.length - 1]!.t;
   const x = (t: number) => L + ((t - t0) / (t1 - t0 || 1)) * (W - L - R);
   const y = (v: number) => T + (1 - (v - yMin) / (yMax - yMin)) * (H - T - B);

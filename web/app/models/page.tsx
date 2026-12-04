@@ -43,8 +43,8 @@ export default async function ModelsPage() {
             </dl>
           )}
           <p className="mt-2 text-[12px]">
-            Live record for this version only: {s.rows} receipts, {s.calls} calls, {s.graded} graded ({s.hits} hit, {s.misses} miss, {s.flats} flat).
-            {s.calls < 30 ? " Too few calls to judge anything." : ""}
+            Live record for this version only: {s.rows} receipts, {s.calls} forecasts, {s.graded} graded ({s.hits} hit, {s.misses} miss, {s.flats} flat).
+            {s.calls < 30 ? " Too few forecasts to judge anything." : ""}
           </p>
         </section>
       ))}

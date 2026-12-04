@@ -3,7 +3,7 @@ import { netReturn } from "./grading";
 import { streaks, wilson } from "./stats";
 import type { Prediction } from "./types";
 
-export const DISCLAIMER = "Not financial advice. Crypto is unregulated and can be highly risky. Predictions are probabilistic and often wrong.";
+export const DISCLAIMER = "A research log, not advice. Crypto is unregulated and can be highly risky. Forecasts are probabilistic and often wrong.";
 
 /** Hopium Meter value: lean toward the leading direction, 0.5 + |score| / 2. Not a probability. */
 export function lean(p: Pick<Prediction, "score" | "prob_up">): number {

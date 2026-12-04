@@ -6,7 +6,7 @@ import { floorPct, REPORT_RULE, weekRange } from "@/lib/report";
 import { loadReports } from "@/lib/reportData";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Weekly reports", description: "One printer report per ISO week: calls, hits, misses, coverage, outages and the most confident wrong call." };
+export const metadata: Metadata = { title: "Weekly reports", description: "One printer report per ISO week: forecasts, hits, misses, coverage, outages and the most confident wrong forecast." };
 
 export default async function ReportsIndex() {
   const { weeks, build, error, mode } = await loadReports();
@@ -22,7 +22,7 @@ export default async function ReportsIndex() {
         <div className="mx-auto mt-8 max-w-[640px]">
           <TornEdge flip />
           <div className="slip px-6 py-5">
-            <div className="label flex justify-between border-b border-rule pb-1"><span>week</span><span>calls . episodes right . coverage</span></div>
+            <div className="label flex justify-between border-b border-rule pb-1"><span>week</span><span>forecasts . episodes right . coverage</span></div>
             {!weeks.length ? <p className="py-4 text-[13px]">No complete week yet. The first report prints the Monday after launch week ends.</p> : (
               <ul>
                 {weeks.map((k) => {

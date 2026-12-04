@@ -43,7 +43,7 @@ export default async function Image({ params }: { params: { id: string } }) {
             <div style={{ display: "flex", alignSelf: "flex-end", marginTop: 22, transform: "rotate(-6deg)", border: `5px solid ${stamp[1]}`, color: stamp[1], fontSize: 44, padding: "4px 18px", opacity: 0.95 }}>
               {stamp[0]}
             </div>
-            <div style={{ fontSize: 15, color: "#8F897C", marginTop: 28 }}>Not financial advice. Predictions are probabilistic and often wrong.</div>
+            <div style={{ fontSize: 15, color: "#8F897C", marginTop: 28 }}>A research log, not advice. Forecasts are probabilistic and often wrong.</div>
           </div>
           <svg width="620" height="12"><polygon points={tornEdge(620, 40, 12)} fill="#1E1C18" /></svg>
         </div>

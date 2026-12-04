@@ -15,7 +15,7 @@ export const dynamic = "force-dynamic"; // computed from the live database, pinn
 
 export async function generateMetadata({ params }: { params: { week: string } }): Promise<Metadata> {
   if (!parseWeekKey(params.week)) return { title: "Report not found" };
-  return { title: `Weekly report ${params.week}`, description: `HOPIUM printer report for ISO week ${params.week}: calls, hits, misses, coverage and the most confident wrong call.` };
+  return { title: `Weekly report ${params.week}`, description: `HOPIUM printer report for ISO week ${params.week}: forecasts, hits, misses, coverage and the most confident wrong forecast.` };
 }
 
 const hm = (iso: string) => `${iso.slice(0, 10)} ${iso.slice(11, 16)} UTC`;
@@ -59,9 +59,9 @@ export default async function WeeklyReportPage({ params }: { params: { week: str
           <p className="mt-1 text-[12px] text-faded">Snapshot as of {hm(r.cutoff)}. <EnvLabel mode={mode} /></p>
           {r.partial && <p className="mt-2 text-[12px] text-faded">Partial week: HOPIUM launched inside it, so it covers fewer hours than a full week.</p>}
 
-          <Head>calls</Head>
+          <Head>forecasts</Head>
           <Line k="predictions printed" v={r.rows} />
-          <Line k="direction calls made" v={r.calls} strong />
+          <Line k="direction forecasts made" v={r.calls} strong />
           <Line k="hits" v={r.hits} tone="green" />
           <Line k="misses" v={r.misses} tone="red" />
           <Line k="flat (dead money)" v={r.flat} />
@@ -78,9 +78,9 @@ export default async function WeeklyReportPage({ params }: { params: { week: str
               {r.episodes.n ? <>{r.episodes.hits} of {r.episodes.n} episodes<br />95% Wilson {floorPct(r.episodes.lo)} to {ceilPct(r.episodes.hi)}</> : "no graded episodes"}
             </div>
           </div>
-          <Line k="episodes started" v={`${r.episodes.started} (from ${r.episodes.calls} ${r.episodes.calls === 1 ? "call" : "calls"})`} />
+          <Line k="episodes started" v={`${r.episodes.started} (from ${r.episodes.calls} ${r.episodes.calls === 1 ? "forecast" : "forecasts"})`} />
           <Line k="episode flat / pending" v={`${r.episodes.flat} / ${r.episodes.pending}`} />
-          <Line k="per call (overlapping)" v={r.callRate.n ? `${floorPct(r.callRate.rate)}, ${r.hits} of ${r.callRate.n}, Wilson ${floorPct(r.callRate.lo)} to ${ceilPct(r.callRate.hi)}` : "n/a"} />
+          <Line k="per forecast (overlapping)" v={r.callRate.n ? `${floorPct(r.callRate.rate)}, ${r.hits} of ${r.callRate.n}, Wilson ${floorPct(r.callRate.lo)} to ${ceilPct(r.callRate.hi)}` : "n/a"} />
 
           <Head>printer</Head>
           <Line k="coverage" v={r.coverage.pct === null ? "n/a" : `${floorPct(r.coverage.pct)} (${r.coverage.published} of ${r.coverage.expected} slots)`} tone={r.coverage.pct !== null && r.coverage.pct < 0.9 ? "red" : undefined} />
@@ -106,7 +106,7 @@ export default async function WeeklyReportPage({ params }: { params: { week: str
               <p className="text-[13px] leading-6">
                 <Link className="ink-link" href={`/r/${r.rekt.id}`}>Receipt #{r.rekt.id}</Link>: {r.rekt.coin}{" "}
                 <span className={r.rekt.signal === "UP" ? "text-green" : "text-red"}>{r.rekt.signal}</span> at {hm(r.rekt.close)}, lean{" "}
-                {(r.rekt.lean * 100).toFixed(1)}%, moved {signedPct(r.rekt.move)}. The most confident call that went the wrong way.
+                {(r.rekt.lean * 100).toFixed(1)}%, moved {signedPct(r.rekt.move)}. The most confident forecast that went the wrong way.
               </p>
               <div className="shrink-0"><Stamp kind="REKT" seed={r.rekt.id} size="md" /></div>
             </div>

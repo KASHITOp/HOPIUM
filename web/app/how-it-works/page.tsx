@@ -7,6 +7,8 @@ import engine from "@/lib/engine.json";
 import { MeterFormula } from "@/components/Meter";
 import { signedPct } from "@/lib/format";
 import { WalkForwardMethod } from "@/components/Trust";
+import { PREREG } from "@/lib/prereg";
+import { preregProof, REPO } from "@/lib/proof";
 
 export const dynamic = "force-dynamic"; // live data: never serve a build-time snapshot
 export const metadata: Metadata = { title: "How it works", description: "Data, features, validation, the honest result, and what HOPIUM cannot do." };
@@ -22,13 +24,13 @@ const SOURCES: [string, string, string][] = [
   ["Binance spot 1h candles", "data-api.binance.vision", "Live. Every price the model sees, every entry and every exit."],
   ["Deribit perpetual funding", "deribit.com public API", "Live. What leveraged traders pay to hold positions, hourly."],
   ["Fear & Greed index", "alternative.me", "Live. Yesterday's value only, so it is always already published."],
-  ["Coinbase candles", "Coinbase Exchange", "Backup for rebuilding history. Never used for live calls or grading."],
+  ["Coinbase candles", "Coinbase Exchange", "Backup for rebuilding history. Never used for live forecasts or grading."],
   ["Binance futures (funding, open interest)", "fapi.binance.com", "Not used. Geo-blocked (HTTP 451) from the US servers that run the model."],
   ["Bybit", "api.bybit.com", "Not used. Blocked (HTTP 403) from the same servers."],
 ];
 
 export default async function How() {
-  const [runs, models] = await Promise.all([getRunLog(30), getModelRuns()]);
+  const [runs, models, proof] = await Promise.all([getRunLog(30), getModelRuns(), preregProof()]);
   const lastOk = runs.data.find((r) => r.job === "predict" && r.status === "ok");
   const lastGrade = runs.data.find((r) => r.job === "grade" && r.status === "ok");
   const missed7 = runs.data.filter((r) => r.job === "predict" && r.status === "missed" && Date.parse(r.logged_at) > Date.now() - 7 * 86400e3).length;
@@ -40,7 +42,7 @@ export default async function How() {
       <h1 className="display text-[56px] text-ink sm:text-[80px]">How it works.</h1>
       <p className="mt-4 border-2 border-ink p-4 text-[15px] leading-6 text-ink">
         Honest headline: <strong>{engine.label}</strong> In walk-forward testing the model beat fees. On six months of data it had
-        never seen, it found nothing worth trading and made {engine.holdout.trades} trades. We publish its calls anyway, because a
+        never seen, it found nothing worth trading and made {engine.holdout.trades} trades. We publish its forecasts anyway, because a
         live record made before outcomes exist cannot be tuned to those outcomes after the fact. It can still be cherry-picked by
         how long we run it or which version we report, which is why every version and every receipt stays up.
       </p>
@@ -49,14 +51,14 @@ export default async function How() {
       <p>
         Every hour, for BTC, ETH and SOL, the model estimates two probabilities: that the price ends the next {engine.config.h} hours
         more than {engine.config.k * 100}% higher (P(big up)) and more than {engine.config.k * 100}% lower (P(big down)). A move that small would be eaten
-        by fees, so smaller moves count as nothing happening. The call is UP when P(big up) minus P(big down) is above{" "}
+        by fees, so smaller moves count as nothing happening. The forecast is UP when P(big up) minus P(big down) is above{" "}
         {engine.threshold}, DOWN when it is below minus {engine.threshold}, and NO CALL otherwise. The Hopium Meter shows that
         difference as a lean from 50% to 100%; it is not a probability.
       </p>
       <div className="mt-3"><MeterFormula threshold={engine.threshold} /></div>
       <p className="mt-3">
-        Entry is the close of the last finished Binance 1h candle when the call is made. Exit is the close of the candle that
-        ends {engine.config.h} hours later. A call is a hit if the price moved its way, and dead money if it moved less than
+        Entry is the close of the last finished Binance 1h candle when the forecast is made. Exit is the close of the candle that
+        ends {engine.config.h} hours later. A forecast is a hit if the price moved its way, and dead money if it moved less than
         0.1% either way. The live price ticker on the site is decoration and is never used for grading.
       </p>
 
@@ -116,7 +118,7 @@ export default async function How() {
 
       <H2>Why fees eat the edge</H2>
       <p>
-        The first version tried to call every up or down move. It was right {pc(engine.old_model.accuracy)} of the time over{" "}
+        The first version tried to forecast every up or down move. It was right {pc(engine.old_model.accuracy)} of the time over{" "}
         {engine.old_model.n.toLocaleString("en-US")} hours, which is a real edge. But the average trade earned{" "}
         {pc(engine.old_model.edge_per_trade_before_fees, 3)} before fees, and buying and selling costs 0.2%. Following it lost{" "}
         {pc(-engine.old_model.sim_return_after_fees)} of the money in simulation. Being right slightly more often than a coin is
@@ -126,9 +128,9 @@ export default async function How() {
       <H2>Why we distrust 90%</H2>
       <p>
         Short-term crypto prices are close to a random walk. A claim of 90% directional accuracy on hourly-to-daily crypto moves is far more often
-        explained by grading after the fact, counting only chosen calls, or leaking tomorrow into today than by real skill. Our
+        explained by grading after the fact, counting only chosen forecasts, or leaking tomorrow into today than by real skill. Our
         own rule: if a backtest scores above 65%, we treat it as a probable bug and stop. Our models have landed between 50% and
-        55%; that is our experience, not a law. And accuracy alone says little: a call can be right on direction and still lose
+        55%; that is our experience, not a law. And accuracy alone says little: a forecast can be right on direction and still lose
         money after fees.
       </p>
 
@@ -136,7 +138,32 @@ export default async function How() {
       <p>
         It knows nothing about news, hacks, regulation, ETF flows or anyone&apos;s tweets. It has seen about three years of one
         market cycle. Its edge in testing came from one stretch of 2024 and 2025 and faded. It never trades, never holds your
-        money and never tells you how much to bet. If you act on a call, that is your decision and your risk.
+        money and never tells you how much to bet. If you act on a forecast, that is your decision and your risk.
+      </p>
+
+      <H2 id="preregistration">Pre-registered test</H2>
+      <p>
+        On 4 December 2026 we wrote down, before the results exist, what would count as evidence that v3 has an edge: six criteria
+        for the window 4 December 2026 to 4 June 2027, an early stop on 4 March 2027, and what happens on pass or fail. The file is
+        never edited; a change would be a new file with its own stamp, never applied to earlier data. Live progress is on the{" "}
+        <Link className="ink-link" href="/#prereg">homepage</Link>.
+      </p>
+      <dl className="mt-4 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+        <div className="border-b border-rule pb-1"><dt className="label">document</dt><dd className="text-ink"><a className="ink-link" href={`${REPO}/blob/${PREREG.commit}/${PREREG.file}`}>{PREREG.file}</a> at commit {PREREG.commit.slice(0, 7)}</dd></div>
+        <div className="border-b border-rule pb-1">
+          <dt className="label">OpenTimestamps stamp of that commit</dt>
+          <dd className={proof.state === "bitcoin" ? "text-green" : proof.state === "pending" ? "text-ink" : "text-red"}>
+            {proof.state === "bitcoin" ? `confirmed in Bitcoin block ${proof.blocks.join(", ")}`
+              : proof.state === "pending" ? `submitted to ${proof.calendars} calendars, waiting for a Bitcoin block (usually a few hours)`
+              : proof.state === "missing" ? "no proof found" : `proof unreadable${proof.error ? ` (${proof.error})` : ""}`}
+          </dd>
+        </div>
+      </dl>
+      <p className="mt-3 text-[12px] text-faded">
+        The stamped text, <a className="ink-link" href={`${REPO}/blob/main/ml/ops/witness/prereg-v1.txt`}>prereg-v1.txt</a>, holds the
+        commit hash and the SHA-256 of the file. Check it yourself: <code>ots verify ml/ops/witness/prereg-v1.txt.ots</code>. This page only
+        reads the proof; it does not verify it. Disclosure: the document was committed about 16 hours after the window opened, and those
+        hours&apos; forecasts count.
       </p>
 
       <H2 id="status">Status</H2>

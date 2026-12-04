@@ -33,7 +33,7 @@ export default async function Image({ params }: { params: { week: string } }) {
               <div style={{ display: "flex", flexDirection: "column" }}>
                 <span style={{ fontSize: 30, marginTop: 16 }}>{weekRange(r)}, UTC</span>
                 <div style={{ display: "flex", marginTop: 22 }}>
-                  {cell("calls made", String(r.calls))}
+                  {cell("forecasts made", String(r.calls))}
                   {cell("hits / misses", `${r.hits} / ${r.misses}`)}
                   {cell("sat out", String(r.satOut), "#8F897C")}
                 </div>
@@ -49,7 +49,7 @@ export default async function Image({ params }: { params: { week: string } }) {
             ) : (
               <span style={{ fontSize: 40, marginTop: 30 }}>{error ? "Database unreachable" : "No report for this week"}</span>
             )}
-            <div style={{ fontSize: 15, color: "#8F897C", marginTop: 26 }}>Small sample, overlapping calls. Not financial advice.</div>
+            <div style={{ fontSize: 15, color: "#8F897C", marginTop: 26 }}>Small sample, overlapping forecasts. Research log, not advice.</div>
           </div>
           <svg width="820" height="12"><polygon points={tornEdge(820, 54, 12)} fill="#1E1C18" /></svg>
         </div>

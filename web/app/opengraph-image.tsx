@@ -22,7 +22,7 @@ export default async function Image() {
             <div style={{ height: 1, background: "#3A362E", marginTop: 14 }} />
             <div style={{ fontSize: 132, letterSpacing: -6, lineHeight: 1, marginTop: 26 }}>HOPIUM</div>
             <div style={{ fontSize: 40, marginTop: 18 }}>An AI that admits when it&apos;s wrong.</div>
-            <div style={{ fontSize: 22, marginTop: 16, color: "#8F897C" }}>Every call logged before the outcome. Graded in public.</div>
+            <div style={{ fontSize: 22, marginTop: 16, color: "#8F897C" }}>A research log, not advice. Every forecast logged before the outcome.</div>
             <div style={{ display: "flex", marginTop: 34, alignSelf: "flex-start", transform: "rotate(-3deg)", border: "5px solid #D4614C", color: "#D4614C", fontSize: 34, padding: "8px 22px", opacity: 0.9 }}>
               {engine.label.replace(/\.$/, "").toUpperCase()}
             </div>

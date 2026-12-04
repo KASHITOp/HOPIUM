@@ -13,9 +13,9 @@ const windowEnd = (p: Pick<Prediction, "candle_close_time" | "target_time">) => 
 
 // ----------------------------------------------------------------------------- episodes (rule episode-v1)
 export const EPISODE_RULE =
-  "episode-v1: per coin, an UP or DOWN call joins the open episode if it has the same direction and its reference close is " +
-  "strictly before the end of the episode's latest 12h window; otherwise it starts a new episode. An opposite call closes " +
-  "the episode. NO CALL hours do not close it. An episode is graded by its FIRST call's stored outcome; later calls in it " +
+  "episode-v1: per coin, an UP or DOWN forecast joins the open episode if it has the same direction and its reference close is " +
+  "strictly before the end of the episode's latest 12h window; otherwise it starts a new episode. An opposite forecast closes " +
+  "the episode. NO CALL hours do not close it. An episode is graded by its FIRST forecast's stored outcome; later forecasts in it " +
   "are not counted again.";
 
 export interface Episode {
@@ -73,7 +73,7 @@ export function episodeHitRate(episodes: Episode[], selected: Prediction[]): Hit
 
 // ----------------------------------------------------------------------------- non-overlapping schedule
 export const NONOVERLAP_RULE =
-  "sched-nonoverlap-v1: keep only calls whose reference close is 00:00 or 12:00 UTC. Fixed in advance from the clock, " +
+  "sched-nonoverlap-v1: keep only forecasts whose reference close is 00:00 or 12:00 UTC. Fixed in advance from the clock, " +
   "never from outcomes. Each coin's 12h windows then touch but do not overlap. The three coins still move together.";
 
 export function nonOverlapping<T extends Pick<Prediction, "candle_close_time">>(rows: T[]): T[] {
@@ -102,10 +102,10 @@ export function rng(seed: number): () => number {
 
 export const BOOT = { blockHours: 24, draws: 2000, seed: 20261116, minCalls: 30 } as const;
 export const BOOT_RULE =
-  `Moving-block bootstrap over calendar hours: every graded call is placed in the bucket of its reference-close hour ` +
+  `Moving-block bootstrap over calendar hours: every graded forecast is placed in the bucket of its reference-close hour ` +
   `(all coins together, so same-hour coins stay together). Blocks of ${BOOT.blockHours} consecutive hours (twice the 12h ` +
   `overlap) are drawn with replacement until the resample is as long as the original; ${BOOT.draws} draws, fixed seed ` +
-  `${BOOT.seed}; 95% interval = 2.5th and 97.5th percentiles. Not computed with fewer than ${BOOT.minCalls} graded calls.`;
+  `${BOOT.seed}; 95% interval = 2.5th and 97.5th percentiles. Not computed with fewer than ${BOOT.minCalls} graded forecasts.`;
 
 export interface Item { hour: number; hit: boolean | null; net: number | null }
 
@@ -167,9 +167,9 @@ export function bootstrapSummary(rows: Prediction[]) {
 
 // ----------------------------------------------------------------------------- baselines
 export const BASELINE_RULE =
-  "Baselines are scored on exactly the rows the model called (graded UP/DOWN), with the same FLAT rule (|move| < 0.1%) " +
+  "Baselines are scored on exactly the model's graded UP/DOWN forecasts, with the same FLAT rule (|move| < 0.1%) " +
   "and the same 0.2% round-trip fee. always-UP: go long every one of those times. class-frequency: take the direction " +
-  "that was more common among moves already graded before that call was made (target time at or before the reference " +
+  "that was more common among moves already graded before that forecast was made (target time at or before the reference " +
   "close, all coins pooled); UP when tied or when nothing was graded yet.";
 
 function dirOutcome(dir: "UP" | "DOWN", m: number): "HIT" | "MISS" | "FLAT" {
@@ -200,7 +200,7 @@ export function baselines(all: Prediction[], selected: Prediction[], fee = FEE_R
 // ----------------------------------------------------------------------------- probabilities (WS7)
 export const CAL = { edges: [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 1], minBin: 10, minTotal: 100, minVersion: 100 } as const;
 export const BRIER_RULE =
-  "Brier score = mean of (p - y)^2, where y = 1 if the event happened. Lower is better. It mixes calibration (do 20% calls " +
+  "Brier score = mean of (p - y)^2, where y = 1 if the event happened. Lower is better. It mixes calibration (do 20% forecasts " +
   "happen 20% of the time) with resolution (does p separate hours that differ) and depends on how rare the event is, so " +
   "it is not a calibration score on its own. Baseline: for each hour, the share of earlier graded hours (target time at " +
   "or before that reference close, all coins) where the event happened; the first hours with no history are left out of " +

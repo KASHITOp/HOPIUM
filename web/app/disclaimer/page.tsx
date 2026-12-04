@@ -22,9 +22,9 @@ export default function Disclaimer() {
         {engine.holdout.trades} trades. Simulated results ignore slippage, funding costs, taxes and the fact that you would have
         needed to act within minutes, every time.
       </p>
-      <h2>Short calls</h2>
+      <h2>Short forecasts</h2>
       <p>
-        A DOWN call is graded as if you had sold short. Shorting needs a derivatives or margin account, carries extra costs and can
+        A DOWN forecast is graded as if you had sold short. Shorting needs a derivatives or margin account, carries extra costs and can
         lose more than you put in. Spot-only traders can only act on UP calls.
       </p>
       <h2>Crypto risk</h2>

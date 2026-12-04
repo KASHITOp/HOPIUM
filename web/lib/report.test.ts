@@ -112,7 +112,7 @@ describe("weekly report", () => {
   });
   it("renders markdown with every required line and the caveats", () => {
     const md = reportMarkdown(r, "https://example.test/reports/2026-46");
-    for (const s of ["direction calls made | 7", "hits / misses / flat | 3 / 2 / 1", "hit rate per episode | 33.3% (1 of 3", "sat out (NO CALL)",
+    for (const s of ["direction forecasts made | 7", "hits / misses / flat | 3 / 2 / 1", "hit rate per episode | 33.3% (1 of 3", "sat out (NO CALL)",
       "coverage | 98.8% (498 of 504", "started 25 min late", "model version | v3-test", "REKT of the week", "Small sample", "overlap", "LinkedIn caption"]) expect(md).toContain(s);
     expect(md).not.toMatch(/[—]/);
   });

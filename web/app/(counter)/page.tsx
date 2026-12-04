@@ -14,6 +14,7 @@ import { price } from "@/lib/format";
 import { DISCLAIMER, historicConfident, lastDays, lean, tally } from "@/lib/summary";
 import type { Coin, Prediction } from "@/lib/types";
 import { pctFloor } from "@/lib/stats";
+import { PreregPanel, VerdictLine } from "@/components/Prereg";
 
 export const dynamic = "force-dynamic"; // live data: never serve a build-time snapshot
 
@@ -24,7 +25,7 @@ function Headline({ rows }: { rows: Prediction[] }) {
   if (t.calls < 30) {
     return (
       <p className="display text-[34px] text-ink sm:text-[52px]">
-        Last 30 days: not enough graded calls yet. <span className="text-faded">(n = {t.calls}, we wait for 30)</span>
+        Last 30 days: not enough graded forecasts yet. <span className="text-faded">(n = {t.calls}, we wait for 30)</span>
       </p>
     );
   }
@@ -41,7 +42,7 @@ function sitOutLine(rows: Prediction[]): string | null {
   const quiet = hours.filter((h) => rows.filter((r) => r.candle_close_time === h).every((r) => r.signal === "NO_CALL")).length;
   if (quiet === hours.length) return `The model sat out all of the last ${hours.length} hours. Discipline or cowardice? You decide.`;
   if (quiet > hours.length / 2) return `The model sat out ${quiet} of the last ${hours.length} hours. Discipline or cowardice? You decide.`;
-  return `The model made a call in ${hours.length - quiet} of the last ${hours.length} hours.`;
+  return `The model made a forecast in ${hours.length - quiet} of the last ${hours.length} hours.`;
 }
 
 function CoinRow({ coin, p, historic }: { coin: Coin; p: Prediction | undefined; historic: { k: number; n: number } }) {
@@ -55,7 +56,7 @@ function CoinRow({ coin, p, historic }: { coin: Coin; p: Prediction | undefined;
         <div className="grid gap-6 sm:grid-cols-[auto_1fr]">
           <Meter lean={lean(p)} direction={(p.score ?? 0) < 0 ? "down" : "up"} historic={historic} threshold={p.threshold ?? engine.threshold} />
           <div className="text-[13px] leading-6">
-            <div className="label">current call</div>
+            <div className="label">current forecast</div>
             <div className={`display text-[44px] ${p.signal === "UP" ? "text-green" : p.signal === "DOWN" ? "text-red" : "text-faded"}`}>
               {p.signal === "NO_CALL" ? "NO CALL" : p.signal}
             </div>
@@ -85,11 +86,13 @@ export default async function Home() {
     <>
       <section className="grid gap-6 py-10 lg:grid-cols-[1fr_320px]">
         <div>
+          <p className="label mb-3">a research log, not advice</p>
           <Headline rows={rows} />
+          <VerdictLine rows={rows} />
           <p className="mt-5 max-w-2xl text-[14px] leading-6 text-ink">
-            Every hour a model looks at BTC, ETH and SOL and decides whether a move big enough to pay trading fees is coming in the
-            next {engine.config.h} hours. The call is written to the database before the outcome exists, then graded against the
-            real Binance close. Wins and losses stay up. Mostly it says nothing, and we print that too.
+            Every hour a model looks at BTC, ETH and SOL and forecasts whether a move big enough to pay trading fees is coming in the
+            next {engine.config.h} hours. The forecast is written to the database before the outcome exists, then graded against the
+            real Binance close. Wins and losses stay up. Mostly it sits out, and we print that too. This is a research log, not advice.
           </p>
         </div>
         <aside className="self-end space-y-3">
@@ -112,6 +115,7 @@ export default async function Home() {
 
       <div className="rule-thick" />
       <Watched rows={rows} missed={missed} />
+      <PreregPanel rows={rows} runs={runs.data} />
       <SitOutPanel latest={latest} threshold={engine.threshold} />
       {COINS.map((c) => (
         <CoinRow key={c} coin={c} p={latest.get(c)} historic={historic} />

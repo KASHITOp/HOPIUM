@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: { default: "HOPIUM: an AI that admits when it's wrong", template: "%s | HOPIUM" },
   description:
-    "Public crypto direction calls for BTC, ETH and SOL. Every prediction is stored before the outcome and graded in public, wins and losses.",
+    "A public research log of crypto direction forecasts for BTC, ETH and SOL, not advice. Every forecast is stored before the outcome and graded in public, wins and losses.",
   openGraph: { type: "website", siteName: "HOPIUM", images: ["/opengraph-image"] },
   twitter: { card: "summary_large_image" },
   icons: { icon: "/icon.svg" },

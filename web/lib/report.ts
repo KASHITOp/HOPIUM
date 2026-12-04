@@ -18,9 +18,9 @@ const DAY = 86400e3;
 const WEEK = 7 * DAY;
 export const CUTOFF_AFTER_WEEK_MS = (3 * 60 + 31) * 60e3; // Monday 03:31 UTC
 export const REPORT_RULE =
-  "report-v1: ISO weeks (Monday 00:00 UTC to Monday 00:00 UTC). A call belongs to the week of its reference close. " +
+  "report-v1: ISO weeks (Monday 00:00 UTC to Monday 00:00 UTC). A forecast belongs to the week of its reference close. " +
   "Numbers are a snapshot as of Monday 03:31 UTC after the week ends; anything graded later shows as pending here and " +
-  "counts on /receipts. Episodes are counted in the week their first call was made.";
+  "counts on /receipts. Episodes are counted in the week their first forecast was made.";
 
 // ----------------------------------------------------------------------------- ISO weeks
 /** Monday 00:00 UTC of ISO week `week` of ISO week-year `year`. */
@@ -84,12 +84,12 @@ export interface WeeklyReport {
   end: string;
   cutoff: string;
   partial: boolean; // launch happened inside this week
-  rows: number; // predictions printed (calls + NO CALL)
+  rows: number; // predictions printed (forecasts + NO CALL)
   calls: number; // UP or DOWN
   hits: number;
   misses: number;
   flat: number;
-  pending: number; // calls not graded by the cut-off
+  pending: number; // forecasts not graded by the cut-off
   satOut: number; // NO CALL rows
   callRate: { n: number; rate: number; lo: number; hi: number };
   episodes: { started: number; calls: number; n: number; hits: number; misses: number; flat: number; pending: number; rate: number; lo: number; hi: number };
@@ -151,11 +151,11 @@ export function weekRange(r: Pick<WeeklyReport, "start" | "end">): string {
 
 export function caveats(r: WeeklyReport): string[] {
   return [
-    `Small sample: ${r.callRate.n} graded calls and ${r.episodes.n} graded episodes. One week says very little about skill; the interval above is wide for a reason.`,
-    "Hourly 12h calls overlap and BTC, ETH and SOL move together, so per-call counts are not independent. The episode count is the more honest one.",
-    "Hit rate counts only HIT and MISS. FLAT moves (under 0.1%), NO CALL hours and calls still pending at the cut-off are listed separately.",
-    "A hit is a direction call, not a profit: every simulated trade pays 0.2% in fees.",
-    "Not financial advice. Predictions are probabilistic and often wrong.",
+    `Small sample: ${r.callRate.n} graded forecasts and ${r.episodes.n} graded episodes. One week says very little about skill; the interval above is wide for a reason.`,
+    "Hourly 12h forecasts overlap and BTC, ETH and SOL move together, so per-forecast counts are not independent. The episode count is the more honest one.",
+    "Hit rate counts only HIT and MISS. FLAT moves (under 0.1%), NO CALL hours and forecasts still pending at the cut-off are listed separately.",
+    "A hit is a direction forecast, not a profit: every simulated trade pays 0.2% in fees.",
+    "A research log, not advice. Forecasts are probabilistic and often wrong.",
   ];
 }
 
@@ -163,16 +163,16 @@ export function linkedinCaption(r: WeeklyReport, url: string): string {
   const parts = [
     `HOPIUM weekly printer report, week ${r.key} (${weekRange(r)}, UTC).`,
     r.calls
-      ? `The model made ${n(r.calls, "direction call")} on BTC, ETH and SOL and sat out ${n(r.satOut, "coin-hour")}.`
-      : `The model made no direction calls and sat out all ${n(r.satOut, "coin-hour")}.`,
+      ? `The model made ${n(r.calls, "direction forecast")} on BTC, ETH and SOL and sat out ${n(r.satOut, "coin-hour")}.`
+      : `The model made no direction forecasts and sat out all ${n(r.satOut, "coin-hour")}.`,
     r.calls ? `Graded by the cut-off: ${r.hits} hits, ${r.misses} misses, ${r.flat} flat, ${r.pending} pending.` : "",
-    r.episodes.n ? `Grouped into episodes of overlapping calls: ${r.episodes.hits} of ${r.episodes.n} right.` : "",
+    r.episodes.n ? `Grouped into episodes of overlapping forecasts: ${r.episodes.hits} of ${r.episodes.n} right.` : "",
     r.coverage.pct !== null ? `The printer published ${floorPct(r.coverage.pct)} of scheduled slots.` : "",
     r.rekt ? `Most confident wrong call: ${r.rekt.coin} ${r.rekt.signal}, moved ${signed(r.rekt.move)}.` : "",
-    "Tiny sample, overlapping calls, so this says very little about skill.",
-    r.witness.submitted ? "Every call is stored before the outcome and the record is timestamped on Bitcoin." : "Every call is stored before the outcome.",
+    "Tiny sample, overlapping forecasts, so this says very little about skill.",
+    r.witness.submitted ? "Every forecast is stored before the outcome and the record is timestamped on Bitcoin." : "Every forecast is stored before the outcome.",
     `Full receipt: ${url}`,
-    "Not financial advice.",
+    "Research log, not advice.",
   ];
   return parts.filter(Boolean).join(" ");
 }
@@ -189,11 +189,11 @@ export function reportMarkdown(r: WeeklyReport, url: string): string {
   L.push("| line | value |", "|---|---|");
   const row = (k: string, v: string | number) => L.push(`| ${k} | ${v} |`);
   row("predictions printed", r.rows);
-  row("direction calls made", r.calls);
+  row("direction forecasts made", r.calls);
   row("hits / misses / flat", `${r.hits} / ${r.misses} / ${r.flat}`);
   row("pending at cut-off", r.pending);
-  row("hit rate per call", r.callRate.n ? `${floorPct(r.callRate.rate)} (${r.hits} of ${r.callRate.n}, 95% Wilson ${floorPct(r.callRate.lo)} to ${ceilPct(r.callRate.hi)})` : "n/a (nothing graded)");
-  row("episodes started", `${r.episodes.started} (from ${n(r.episodes.calls, "call")})`);
+  row("hit rate per forecast", r.callRate.n ? `${floorPct(r.callRate.rate)} (${r.hits} of ${r.callRate.n}, 95% Wilson ${floorPct(r.callRate.lo)} to ${ceilPct(r.callRate.hi)})` : "n/a (nothing graded)");
+  row("episodes started", `${r.episodes.started} (from ${n(r.episodes.calls, "forecast")})`);
   row("hit rate per episode", r.episodes.n ? `${floorPct(r.episodes.rate)} (${r.episodes.hits} of ${r.episodes.n}, 95% Wilson ${floorPct(r.episodes.lo)} to ${ceilPct(r.episodes.hi)})` : "n/a (nothing graded)");
   row("sat out (NO CALL)", r.satOut);
   row("coverage", r.coverage.pct === null ? "n/a" : `${floorPct(r.coverage.pct)} (${r.coverage.published} of ${r.coverage.expected} scheduled slots)`);
@@ -204,7 +204,7 @@ export function reportMarkdown(r: WeeklyReport, url: string): string {
   else for (const g of r.outages) L.push(`- ${g.start === g.end ? hm(g.start) : `${hm(g.start)} to ${hm(g.end)}`}: ${n(g.slots, "slot")}, ${g.reason}`);
   L.push("", "## REKT of the week", "");
   L.push(r.rekt
-    ? `Receipt #${r.rekt.id}: ${r.rekt.coin} ${r.rekt.signal} at ${hm(r.rekt.close)}, lean ${(r.rekt.lean * 100).toFixed(1)}%, moved ${signed(r.rekt.move)}. The most confident call that went the wrong way.`
+    ? `Receipt #${r.rekt.id}: ${r.rekt.coin} ${r.rekt.signal} at ${hm(r.rekt.close)}, lean ${(r.rekt.lean * 100).toFixed(1)}%, moved ${signed(r.rekt.move)}. The most confident forecast that went the wrong way.`
     : "No graded misses this week.");
   L.push("", "## Caveats", "");
   for (const c of caveats(r)) L.push(`- ${c}`);

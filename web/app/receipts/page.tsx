@@ -60,8 +60,8 @@ export default async function Receipts({ searchParams }: { searchParams: Record<
           <p className="mt-3 max-w-2xl text-[14px] leading-6">
             Every prediction since launch. Rows are inserted before the outcome exists and database triggers reject edits and
             deletes, so the embarrassing ones stay (the database owner could still change them; the triggers stop the app,
-            not the owner). Hit rate counts only graded UP and DOWN calls; FLAT moves (under 0.1%),
-            NO CALL hours and pending calls are counted separately and never mixed in.
+            not the owner). Hit rate counts only graded UP and DOWN forecasts; FLAT moves (under 0.1%),
+            NO CALL hours and pending forecasts are counted separately and never mixed in.
           </p>
         </div>
         <ModelLabel className="self-end" />
@@ -94,10 +94,10 @@ export default async function Receipts({ searchParams }: { searchParams: Record<
 
       <section className="grid gap-8 border-b border-rule py-8 md:grid-cols-[1.4fr_1fr]" aria-label="Hit rate">
         <div>
-          <div className="label">hit rate on graded calls</div>
+          <div className="label">hit rate on graded forecasts</div>
           <div className="display mt-2 text-[72px] text-ink">{t.calls ? pctFloor(t.hitRate) : "n/a"}</div>
           <p className="text-[13px]">
-            {t.calls ? <>95% Wilson interval {pctFloor(t.ci.lo)} to {pctCeil(t.ci.hi)}, n = {t.calls} ({t.hits} hits, {t.misses} misses)</> : "No graded calls in this selection yet."}
+            {t.calls ? <>95% Wilson interval {pctFloor(t.ci.lo)} to {pctCeil(t.ci.hi)}, n = {t.calls} ({t.hits} hits, {t.misses} misses)</> : "No graded forecasts in this selection yet."}
           </p>
           <div className="mt-4 max-w-lg border-l border-rule pl-4" aria-label="Hit rate by episode">
             <div className="label">hit rate by episode</div>
@@ -106,27 +106,27 @@ export default async function Receipts({ searchParams }: { searchParams: Record<
               {eh.n ? <>95% Wilson interval {pctFloor(eh.lo)} to {pctCeil(eh.hi)}, n = {eh.n} episodes ({eh.hits} hits, {eh.misses} misses; {eh.flat} flat, {eh.pending} pending)</> : "No graded episodes in this selection yet."}
             </p>
             <p className="mt-2 text-[12px] leading-5 text-faded">
-              An episode is a run of same-direction calls on one coin whose 12h windows overlap ({eh.calls} calls make {eh.episodes} episodes here).
-              It is graded by its first call only. Per-call counts overstate the evidence: three overlapping UP calls on one rally are one bet
+              An episode is a run of same-direction forecasts on one coin whose 12h windows overlap ({eh.calls} forecasts make {eh.episodes} episodes here).
+              It is graded by its first forecast only. Per-forecast counts overstate the evidence: three overlapping UP forecasts on one rally are one bet
               on one move, counted three times.
             </p>
           </div>
           <p className="mt-3 max-w-lg text-[15px] leading-6 text-ink">{luckSentence(t.hits, t.calls)}</p>
           <dl className="mt-4 grid max-w-lg grid-cols-3 gap-3 text-[12px]">
             <div><dt className="label">direction right</dt><dd className="text-ink">{oc.direction.hits} / {oc.direction.denominator}</dd><dd className="text-faded">excl. {oc.direction.flat} flat</dd></div>
-            <div><dt className="label">declared &gt;{(k * 100).toFixed(0)}% move happened</dt><dd className="text-ink">{oc.target.occurred} / {oc.target.denominator}</dd><dd className="text-faded">all graded calls</dd></div>
+            <div><dt className="label">declared &gt;{(k * 100).toFixed(0)}% move happened</dt><dd className="text-ink">{oc.target.occurred} / {oc.target.denominator}</dd><dd className="text-faded">all graded forecasts</dd></div>
             <div><dt className="label">sim. trade net &gt; 0</dt><dd className="text-ink">{oc.trade.profitable} / {oc.trade.denominator}</dd><dd className="text-faded">0.2% fees, reference closes</dd></div>
           </dl>
           <p className="mt-1 text-[12px] text-faded">Excluded everywhere: {oc.excluded.noCall} NO CALL, {oc.excluded.pending} pending. Period (reference closes): {span ? <><LocalTime iso={span.start} /> to <LocalTime iso={span.end} /></> : "none"}. <EnvLabel mode={MODE} /></p>
           <p className="mt-2 max-w-lg text-[12px] leading-5 text-faded">
-            Hourly 12h calls overlap and the three coins move together, so these counts are not independent samples; treat the test
+            Hourly 12h forecasts overlap and the three coins move together, so these counts are not independent samples; treat the test
             above as descriptive. Dependence-aware checks are further down. That is a one-sided exact binomial test against a 50% coin flip. A small number here means luck is an unlikely
             explanation, not that the model makes money: fees take 0.2% from every trade.
           </p>
         </div>
         <dl className="grid grid-cols-2 gap-x-6 gap-y-3 self-end text-[13px]">
           {[
-            ["hits", t.hits], ["misses", t.misses], ["dead money (flat)", t.flat], ["sat out (no call)", t.satOut],
+            ["hits", t.hits], ["misses", t.misses], ["dead money (flat)", t.flat], ["sat out (NO CALL)", t.satOut],
             ["pending", t.pending], ["longest hit streak", st.longestHit], ["longest miss streak", st.longestMiss],
             ["current streak", st.currentKind ? `${st.current} ${st.currentKind}${st.current === 1 ? "" : st.currentKind === "hit" ? "s" : "es"}` : "n/a"],
           ].map(([k2, v]) => (
@@ -154,8 +154,8 @@ export default async function Receipts({ searchParams }: { searchParams: Record<
       <section className="border-b border-rule py-8">
         <div>
           <h2 className="display text-[30px] text-ink">Rolling hit rate</h2>
-          <p className="mb-3 text-[12px] text-faded">last 20 graded calls at each point. Dashed line: coin flip.</p>
-          <LineChart points={roll} refY={0.5} refLabel="coin flip 50%" label="Rolling hit rate over the last 20 graded calls" />
+          <p className="mb-3 text-[12px] text-faded">last 20 graded forecasts at each point. Dashed line: coin flip.</p>
+          <LineChart points={roll} refY={0.5} refLabel="coin flip 50%" label="Rolling hit rate over the last 20 graded forecasts" />
         </div>
       </section>
 
@@ -175,9 +175,9 @@ export default async function Receipts({ searchParams }: { searchParams: Record<
 
       <section className="py-8" aria-labelledby="shame">
         <h2 id="shame" className="display text-[44px] text-ink">Wall of Shame</h2>
-        <p className="mt-1 text-[13px]">The 10 most confident calls that went the wrong way. Model was sure. Model was wrong. We printed it anyway. This is a hand-picked subset of the worst misses, not the record: every loss is in <a className="ink-link" href="#ledger">the ledger</a> and the <a className="ink-link" href="/receipts/csv">CSV</a>.</p>
+        <p className="mt-1 text-[13px]">The 10 most confident forecasts that went the wrong way. Model was sure. Model was wrong. We printed it anyway. This is a hand-picked subset of the worst misses, not the record: every loss is in <a className="ink-link" href="#ledger">the ledger</a> and the <a className="ink-link" href="/receipts/csv">CSV</a>.</p>
         {shame.length === 0 ? (
-          <p className="mt-4 text-faded">No wrong calls yet. Give it time.</p>
+          <p className="mt-4 text-faded">No wrong forecasts yet. Give it time.</p>
         ) : (
           <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {shame.map((p) => <Receipt key={p.id} p={p} compact />)}
@@ -192,7 +192,7 @@ export default async function Receipts({ searchParams }: { searchParams: Record<
             <caption className="sr-only">All receipts in this selection, newest first</caption>
             <thead>
               <tr className="border-y-2 border-ink text-left">
-                {["#", "episode", "called", "coin", "h", "call", "lean", "entry", "exit", "move", "after fees", "verdict"].map((h) => (
+                {["#", "episode", "called", "coin", "h", "forecast", "lean", "entry", "exit", "move", "after fees", "verdict"].map((h) => (
                   <th key={h} scope="col" className="label py-2 pr-3 font-normal">{h}</th>
                 ))}
               </tr>

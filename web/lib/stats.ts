@@ -47,7 +47,7 @@ export function binomialTest(k: number, n: number, p = 0.5): { twoSided: number;
 
 /** Plain-English answer to "could this be luck?" for a hit rate vs a 50% coin flip. */
 export function luckSentence(k: number, n: number): string {
-  if (n < 10) return `Only ${n} graded calls. Far too few to tell skill from luck.`;
+  if (n < 10) return `Only ${n} graded forecasts. Far too few to tell skill from luck.`;
   const { atLeast } = binomialTest(k, n, 0.5);
   const pct = atLeast * 100;
   const shown = pct < 0.1 ? "under 0.1%" : pct < 1 ? `about ${pct.toFixed(1)}%` : `about ${Math.round(pct)}%`;

@@ -382,3 +382,16 @@ Checks: ml pytest 71 passed (12 new), web vitest 88, tsc, lint, build OK.
   (none added, so nothing to version or disclose).
 - Notifier: it did alert for 20:00 and 21:00 (state shows both sent). New check: alert when the public site's newest
   receipt lags the DB by more than 20 min.
+
+### 2026-12-04: pre-registration and research-log framing (docs and copy only)
+- PREREGISTRATION.md committed to main as faea64d. The text file ml/ops/witness/prereg-v1.txt (commit hash plus file SHA-256) was stamped by a one-off Action because this sandbox cannot reach the OTS calendars. The hourly witness job's `ots upgrade` adds the Bitcoin attestation.
+- /how-it-works reads the committed proof live (pending or confirmed with block height). It parses the proof but does not verify it.
+- Homepage changes:
+  - A verdict line: all-time hit rate vs always-UP, and mean net per forecast after 0.2% with its bootstrap range.
+  - A "Pre-registered test" panel: six criteria at 0.3% cost per forecast, plus the early-stop upper bound. The maths is in web/lib/prereg.ts, with tests.
+- Interpretation choices written into the file:
+  - Slippage of 0.1% is round trip.
+  - Episodes are counted as graded HIT/MISS/FLAT.
+  - Sharpe is daily at 00:00 UTC on realized paper equity.
+  - Window forecasts from the 16 hours before the commit count, and this is disclosed.
+- Copy: user-facing "calls/signals" now read "forecasts". "NO CALL" stays as the name of the decision-rule state, and so does the third-party "signal sellers" wording. The owner's /maker text is unchanged. No model, threshold or grading change.

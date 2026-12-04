@@ -5,7 +5,7 @@ const F = "var(--font-mono), monospace";
 
 export function closeness(score: number, threshold: number): string {
   const r = Math.abs(score) / threshold;
-  if (r > 1) return "Over the line. That is a call.";
+  if (r > 1) return "Over the line. It picks a side.";
   if (r >= 0.75) return "Almost.";
   if (r >= 0.4) return "Getting warmer.";
   return "Not even close.";
@@ -13,8 +13,8 @@ export function closeness(score: number, threshold: number): string {
 
 export function sitOutLine(coin: Coin, score: number, threshold: number): string {
   const s = `${score >= 0 ? "+" : "−"}${Math.abs(score).toFixed(2)}`;
-  if (Math.abs(score) > threshold) return `${coin} lean ${s}. Cleared ${threshold.toFixed(2)}, so it made a call.`;
-  return `${coin} lean ${s}. Needs ${threshold.toFixed(2)} to call. ${closeness(score, threshold)}`;
+  if (Math.abs(score) > threshold) return `${coin} lean ${s}. Cleared ${threshold.toFixed(2)}, so it made a forecast.`;
+  return `${coin} lean ${s}. Needs ${threshold.toFixed(2)} to pick a side. ${closeness(score, threshold)}`;
 }
 
 /** Horizontal printed gauge: -0.4 .. +0.4, call lines at +/- threshold, a tick for the current lean. */
@@ -23,13 +23,13 @@ function Gauge({ score, threshold, label }: { score: number; threshold: number; 
   const x = (v: number) => L + ((Math.max(-M, Math.min(M, v)) + M) / (2 * M)) * (W - L - R);
   const id = `so-${label}`;
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full max-w-[320px]" role="img" aria-label={`${label}: lean ${score.toFixed(3)}, call threshold ${threshold}`}>
+    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full max-w-[320px]" role="img" aria-label={`${label}: lean ${score.toFixed(3)}, forecast threshold ${threshold}`}>
       <defs>
         <pattern id={id} width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
           <line x1="0" y1="0" x2="0" y2="5" stroke="#3A362E" strokeWidth="2" />
         </pattern>
       </defs>
-      {/* no-call zone, hatched */}
+      {/* no-forecast zone, hatched */}
       <rect x={x(-threshold)} y={10} width={x(threshold) - x(-threshold)} height={14} fill={`url(#${id})`} stroke="#3A362E" />
       <line x1={L} x2={W - R} y1={17} y2={17} stroke="#8F897C" />
       {[-threshold, threshold].map((t) => (
@@ -56,7 +56,7 @@ export function SitOutPanel({ latest, threshold }: { latest: Map<Coin, Predictio
     <section className="border-b border-rule py-8" aria-labelledby="sitout">
       <h2 id="sitout" className="display text-[34px] text-ink">{allQuiet ? "Why it’s sitting out" : "How close each coin is"}</h2>
       <p className="mt-1 max-w-2xl text-[13px] leading-6">
-        The model only calls when P(big up) minus P(big down) clears {threshold.toFixed(2)} either way. Inside the hatched band it stays
+        The model only picks a side when P(big up) minus P(big down) clears {threshold.toFixed(2)} either way. Inside the hatched band it stays
         quiet, because in testing smaller leans did not pay for the 0.2% in fees.
       </p>
       <div className="mt-5 grid gap-6 md:grid-cols-3">
@@ -81,7 +81,7 @@ export function Watched({ rows, missed }: { rows: Prediction[]; missed: number }
     <dl className="grid grid-cols-3 gap-4" aria-label="Activity since launch">
       {[
         ["hours watched", hours.toLocaleString("en-US")],
-        [`calls made, of ${rows.length.toLocaleString("en-US")} coin-hours`, calls.toLocaleString("en-US")],
+        [`forecasts made, of ${rows.length.toLocaleString("en-US")} coin-hours`, calls.toLocaleString("en-US")],
         ["printer jams", String(missed)],
       ].map(([k, v]) => (
         <div key={k}>
