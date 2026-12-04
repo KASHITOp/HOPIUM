@@ -63,3 +63,15 @@ If the 97.5th percentile (upper bound) of the block-bootstrap mean net per forec
 - The claim is limited to "v3 passed these six pre-registered criteria over this window." It is still a research log, not advice, and past results do not predict future ones.
 
 **Either way:** the live progress toward each criterion is shown on the homepage. Those numbers are interim until the dates above.
+
+## Clarification 1 (2026-12-04, not a change of criteria)
+
+This section was appended after the v1 text above. The v1 text is byte-for-byte unchanged and can still be checked against its own stamp at commit faea64d. This clarification has its own stamp (`ml/ops/witness/prereg-v1-clarification-1.txt.ots`).
+
+Criterion 1 counts episodes "whose first forecast is in the window". To make that explicit:
+
+- An episode counts toward the test only if its **first** forecast's reference close is on or after **2026-12-04 00:00 UTC**.
+- Episodes already open at the window start are excluded, even when window forecasts join them.
+- Those joining forecasts still count individually toward criteria 2 to 5, because they are window forecasts.
+
+When the window opened, three such episodes were open: E3866 (ETH UP, opened 2026-12-03 15:00 UTC), E3867 (SOL UP, 15:00) and E3871 (BTC UP, 16:00). The homepage shows how many episodes are excluded this way.
