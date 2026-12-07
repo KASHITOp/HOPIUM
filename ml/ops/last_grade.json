@@ -1,48 +1,48 @@
 {
  "job": "grade",
- "at": "2026-12-07T20:04:55.225630+00:00",
+ "at": "2026-12-07T21:03:56.190961+00:00",
  "status": "ok",
  "due": 3,
  "graded": 3,
  "rows": [
   {
-   "id": 4405,
+   "id": 4411,
    "coin": "BTC",
    "horizon": "12h",
    "signal": "DOWN",
-   "price_at_call": 47879.16,
-   "price_at_target": 47653.34,
-   "move": -0.00471645701386589,
+   "price_at_call": 48578.07,
+   "price_at_target": 47672.08,
+   "move": -0.018650185155565,
    "outcome": "HIT",
    "hit": true,
-   "target_time": "2026-12-07T20:00:00+00:00",
-   "graded_at": "2026-12-07T20:04:53.236528+00:00"
+   "target_time": "2026-12-07T21:00:00+00:00",
+   "graded_at": "2026-12-07T21:03:53.616923+00:00"
   },
   {
-   "id": 4406,
+   "id": 4412,
    "coin": "ETH",
    "horizon": "12h",
    "signal": "DOWN",
-   "price_at_call": 1489.59,
-   "price_at_target": 1454.83,
-   "move": -0.023335280177767,
+   "price_at_call": 1504.27,
+   "price_at_target": 1456.98,
+   "move": -0.0314371755070566,
    "outcome": "HIT",
    "hit": true,
-   "target_time": "2026-12-07T20:00:00+00:00",
-   "graded_at": "2026-12-07T20:04:54.025617+00:00"
+   "target_time": "2026-12-07T21:00:00+00:00",
+   "graded_at": "2026-12-07T21:03:54.465715+00:00"
   },
   {
-   "id": 4407,
+   "id": 4413,
    "coin": "SOL",
    "horizon": "12h",
    "signal": "DOWN",
-   "price_at_call": 61.7,
+   "price_at_call": 62.63,
    "price_at_target": 59.55,
-   "move": -0.0348460291734199,
+   "move": -0.0491777103624462,
    "outcome": "HIT",
    "hit": true,
-   "target_time": "2026-12-07T20:00:00+00:00",
-   "graded_at": "2026-12-07T20:04:54.777834+00:00"
+   "target_time": "2026-12-07T21:00:00+00:00",
+   "graded_at": "2026-12-07T21:03:55.377546+00:00"
   }
  ]
 }
