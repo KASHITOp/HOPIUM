@@ -1,7 +1,7 @@
 {
  "job": "predict",
  "candle_close_time": "2026-12-09T16:00:00+00:00",
- "started_minutes_after_close": 1.53,
+ "started_minutes_after_close": 9.69,
  "dry_run": false,
  "rows": [
   {
@@ -19,10 +19,10 @@
    "threshold": 0.16,
    "k": 0.01,
    "provenance": "live_prospective",
-   "job_started_at": "2026-12-09T16:01:32.016071+00:00",
+   "job_started_at": "2026-12-09T16:09:41.602134+00:00",
    "input_cutoff_at": "2026-12-09T16:00:00+00:00",
-   "generated_at": "2026-12-09T16:01:47.885807+00:00",
-   "run_id": "48343611116/1",
+   "generated_at": "2026-12-09T16:09:58.467556+00:00",
+   "run_id": "48344592092/1",
    "late_rule": "late-v1:skip>18m-app/reject>20m-db"
   },
   {
@@ -40,10 +40,10 @@
    "threshold": 0.16,
    "k": 0.01,
    "provenance": "live_prospective",
-   "job_started_at": "2026-12-09T16:01:32.016071+00:00",
+   "job_started_at": "2026-12-09T16:09:41.602134+00:00",
    "input_cutoff_at": "2026-12-09T16:00:00+00:00",
-   "generated_at": "2026-12-09T16:01:47.898802+00:00",
-   "run_id": "48343611116/1",
+   "generated_at": "2026-12-09T16:09:58.474178+00:00",
+   "run_id": "48344592092/1",
    "late_rule": "late-v1:skip>18m-app/reject>20m-db"
   },
   {
@@ -61,25 +61,21 @@
    "threshold": 0.16,
    "k": 0.01,
    "provenance": "live_prospective",
-   "job_started_at": "2026-12-09T16:01:32.016071+00:00",
+   "job_started_at": "2026-12-09T16:09:41.602134+00:00",
    "input_cutoff_at": "2026-12-09T16:00:00+00:00",
-   "generated_at": "2026-12-09T16:01:47.911225+00:00",
-   "run_id": "48343611116/1",
+   "generated_at": "2026-12-09T16:09:58.480292+00:00",
+   "run_id": "48344592092/1",
    "late_rule": "late-v1:skip>18m-app/reject>20m-db"
   }
  ],
  "status": "ok",
- "inserted": 3,
- "already_existed": 0,
+ "inserted": 0,
+ "already_existed": 3,
  "stored_ids": [
   4741,
   4742,
   4743
  ],
- "inserted_minutes_after_close": 1.8,
- "ids": [
-  4741,
-  4742,
-  4743
- ]
+ "inserted_minutes_after_close": 9.97,
+ "ids": []
 }
