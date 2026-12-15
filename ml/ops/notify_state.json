@@ -5,7 +5,7 @@
  "last_sent": {
   "cron": 1796235961.8199413,
   "failed": 1797325821.91909,
-  "missed": 1795771561.3482008
+  "missed": 1797326760.560945
  },
  "reported": [
   "failed:run_log:1435",
@@ -24,7 +24,8 @@
   "cron:2026-12-02T17:00:00Z",
   "cron:2026-12-02T18:00:00Z",
   "failed:run_log:3875",
-  "failed:step:https://github.com/KASHITOp/HOPIUM/actions/runs/49503165048:predict"
+  "failed:step:https://github.com/KASHITOp/HOPIUM/actions/runs/49503165048:predict",
+  "missed:2026-12-15T09:00:00Z"
  ],
  "version": 1
 }
