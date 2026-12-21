@@ -1,0 +1,1 @@
+hopium-chain-v1 seq=3306 chain_hash=40c678c1e199abc22d88f6aeee16c3258fe1b571af22ff69a2198c1ceabb3e9a
