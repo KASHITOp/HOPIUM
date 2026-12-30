@@ -1,85 +1,8 @@
 {
  "job": "predict",
  "candle_close_time": "2026-12-30T15:00:00+00:00",
- "started_minutes_after_close": 1.46,
+ "started_minutes_after_close": 52.92,
  "dry_run": false,
- "rows": [
-  {
-   "coin": "BTC",
-   "horizon": "12h",
-   "prob_up": 0.277823,
-   "signal": "NO_CALL",
-   "price_at_call": 49120.73,
-   "candle_close_time": "2026-12-30T15:00:00+00:00",
-   "target_time": "2026-12-31T03:00:00+00:00",
-   "model_version": "v3-12h-logreg-20261227",
-   "p_big_up": 0.277823,
-   "p_big_down": 0.247652,
-   "score": 0.030171,
-   "threshold": 0.13,
-   "k": 0.01,
-   "provenance": "live_prospective",
-   "job_started_at": "2026-12-30T15:01:27.625101+00:00",
-   "input_cutoff_at": "2026-12-30T15:00:00+00:00",
-   "generated_at": "2026-12-30T15:01:43.426559+00:00",
-   "run_id": "52775890677/1",
-   "late_rule": "late-v1:skip>18m-app/reject>20m-db"
-  },
-  {
-   "coin": "ETH",
-   "horizon": "12h",
-   "prob_up": 0.320092,
-   "signal": "NO_CALL",
-   "price_at_call": 1586.04,
-   "candle_close_time": "2026-12-30T15:00:00+00:00",
-   "target_time": "2026-12-31T03:00:00+00:00",
-   "model_version": "v3-12h-logreg-20261227",
-   "p_big_up": 0.320092,
-   "p_big_down": 0.275937,
-   "score": 0.044155,
-   "threshold": 0.13,
-   "k": 0.01,
-   "provenance": "live_prospective",
-   "job_started_at": "2026-12-30T15:01:27.625101+00:00",
-   "input_cutoff_at": "2026-12-30T15:00:00+00:00",
-   "generated_at": "2026-12-30T15:01:43.432121+00:00",
-   "run_id": "52775890677/1",
-   "late_rule": "late-v1:skip>18m-app/reject>20m-db"
-  },
-  {
-   "coin": "SOL",
-   "horizon": "12h",
-   "prob_up": 0.305291,
-   "signal": "NO_CALL",
-   "price_at_call": 60.51,
-   "candle_close_time": "2026-12-30T15:00:00+00:00",
-   "target_time": "2026-12-31T03:00:00+00:00",
-   "model_version": "v3-12h-logreg-20261227",
-   "p_big_up": 0.305291,
-   "p_big_down": 0.302035,
-   "score": 0.003256,
-   "threshold": 0.13,
-   "k": 0.01,
-   "provenance": "live_prospective",
-   "job_started_at": "2026-12-30T15:01:27.625101+00:00",
-   "input_cutoff_at": "2026-12-30T15:00:00+00:00",
-   "generated_at": "2026-12-30T15:01:43.437221+00:00",
-   "run_id": "52775890677/1",
-   "late_rule": "late-v1:skip>18m-app/reject>20m-db"
-  }
- ],
- "status": "ok",
- "inserted": 3,
- "already_existed": 0,
- "stored_ids": [
-  7774,
-  7775,
-  7776
- ],
- "inserted_minutes_after_close": 1.72,
- "ids": [
-  7774,
-  7775,
-  7776
- ]
+ "status": "missed",
+ "detail": "started 52.9 min after candle close; skipped, never backfilled"
 }
