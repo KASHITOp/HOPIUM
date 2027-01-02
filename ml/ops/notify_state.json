@@ -4,7 +4,7 @@
  "last_graded_at": "2027-01-01T07:06:32.102978+00:00",
  "last_sent": {
   "cron": 1796235961.8199413,
-  "failed": 1797330360.7461646,
+  "failed": 1798853160.8730621,
   "missed": 1797326760.560945
  },
  "reported": [
@@ -26,7 +26,8 @@
   "failed:run_log:3875",
   "failed:step:https://github.com/KASHITOp/HOPIUM/actions/runs/49503165048:predict",
   "missed:2026-12-15T09:00:00Z",
-  "failed:run_log:3877"
+  "failed:run_log:3877",
+  "failed:run_log:5693"
  ],
  "version": 1
 }
